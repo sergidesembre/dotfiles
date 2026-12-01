@@ -55,16 +55,23 @@ Configuración para dejar un Mac (chip Apple) listo desde cero: herramientas, ap
 
   > ⚠️ Si diste una clave de firma en el instalador, **los commits fallarán** (error de `op-ssh-sign`) hasta que 1Password esté abierto con el agente SSH activado.
 - **Docker Desktop**: ábrelo una vez y acepta las condiciones; hasta entonces `docker` no funciona.
-- **JetBrains Toolbox**: inicia sesión e instala los IDEs que necesites (ver [Configuración del IDE](#configuración-del-ide-webstorm)).
+- **JetBrains Toolbox**: inicia sesión e instala los IDEs que necesites (ver [Configuración del IDE](#configuración-del-ide)).
 - **iTerm2, Slack, WhatsApp, Spotify, Claude, Monosnap**: abrir e iniciar sesión.
 
-## Configuración del IDE (WebStorm)
+## Configuración del IDE
+
+### WebStorm
 
 1. Abre **JetBrains Toolbox**, inicia sesión con tu cuenta de JetBrains e instala **WebStorm**.
 2. Abre WebStorm y ve a *Settings → Plugins → Marketplace*.
 3. Busca **Kanagawa Theme** ([página del plugin](https://plugins.jetbrains.com/plugin/19539-kanagawa-theme)) y pulsa *Install*.
 4. Ve a *Settings → Appearance & Behavior → Appearance → Theme* y elige **Kanagawa**.
 5. Comprueba en *Settings → Editor → Color Scheme* que el esquema del editor también es **Kanagawa** (si no, selecciónalo ahí).
+
+### VS Code
+
+1. El instalador ya instala la extensión **Kanagawa** ([página de la extensión](https://marketplace.visualstudio.com/items?itemName=qufiwefefwoyn.kanagawa)), desde la línea `vscode` del `Brewfile`.
+2. Abre VS Code, pulsa `Cmd+K` y luego `Cmd+T`, y elige **Kanagawa**.
 
 ## Estructura
 
@@ -157,7 +164,7 @@ El nombre, el email y la clave de firma no están en el repo. Se guardan en:
 
 ## Añadir una aplicación o herramienta
 
-Añade una línea a `macos/Brewfile` (`brew "nombre"` para herramientas de terminal, `cask "nombre"` para aplicaciones, `mas "Nombre", id: 123` para apps de la App Store) y ejecuta:
+Añade una línea a `macos/Brewfile` (`brew "nombre"` para herramientas de terminal, `cask "nombre"` para aplicaciones, `mas "Nombre", id: 123` para apps de la App Store, `vscode "editor.extension"` para extensiones de VS Code) y ejecuta:
 
 ```bash
 brew bundle --file=macos/Brewfile

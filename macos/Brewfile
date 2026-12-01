@@ -13,6 +13,7 @@ cask "1password"           # gestor de contraseñas y agente SSH
 cask "iterm2"              # terminal
 cask "docker-desktop"      # Docker + Docker Compose + aplicación gráfica
 cask "jetbrains-toolbox"   # gestor de IDEs de JetBrains (PhpStorm, IntelliJ…)
+cask "visual-studio-code"  # editor de código (comando code en la terminal)
 cask "claude"              # Claude Desktop
 cask "claude-code"         # Claude Code (comando claude en la terminal)
 
@@ -22,3 +23,6 @@ cask "spotify"             # música
 
 # Mac App Store (requiere haber iniciado sesión en la App Store)
 mas "Monosnap", id: 540348655   # capturas de pantalla y vídeos
+
+# Extensiones de VS Code
+vscode "qufiwefefwoyn.kanagawa"   # tema Kanagawa (el mismo que en WebStorm)
