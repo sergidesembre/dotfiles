@@ -8,6 +8,7 @@
 # Custom
 .no-commit
 .gitconfig.profile
+.dev-flow/
 
 # Text editors
 *.swp

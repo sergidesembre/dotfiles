@@ -41,7 +41,7 @@ Configuración para dejar un Mac (chip Apple) listo desde cero: herramientas, ap
 | 10 | Enlaza `~/.ssh/config` (usa el agente SSH de 1Password) |
 | 11 | Aplica los ajustes de macOS de `macos/defaults.sh` |
 | 12 | Aplica los hosts personales y del trabajo en `/etc/hosts` |
-| 13 | Enlaza las instrucciones y skills de los asistentes de IA |
+| 13 | Enlaza las instrucciones y skills de los asistentes de IA, y configura Claude Code |
 
 ## Pasos manuales después de instalar
 
@@ -97,7 +97,7 @@ dotfiles/
 ├── ai/
 │   ├── instructions.md instrucciones por defecto para todos los asistentes
 │   ├── skills/         una carpeta por skill, con su SKILL.md
-│   └── install.sh      crea los enlaces simbólicos
+│   └── install.sh      crea los enlaces simbólicos y configura Claude Code
 └── work/               solo local, ignorado por git
 ```
 
@@ -154,6 +154,28 @@ aiup
 ```
 
 Editar el contenido de algo ya enlazado no necesita `aiup`. Si en alguna ruta ya hay un archivo o carpeta real, el script avisa y no lo toca.
+
+### Skill `dev-flow`
+
+Lleva una tarea técnica de principio a fin, por fases. Cada fase deja sus conclusiones en `.dev-flow/<tarea>/`, que está en el ignore global de git.
+
+🔍 context → 📋 spec ⏸️ → 🗺️ plan ⏸️ → 🔨 build → 🧹 simplify → 🧪 test → 👀 review → 🚀 ship ⏸️
+
+🩹 fix aparece solo si test o review encuentran algo. ⏸️ marca dónde espera tu aprobación.
+
+```
+/dev-flow <descripción, issue o enlace>
+```
+
+Aprobar el plan autoriza commits y push en la rama de la tarea (`feature/20261226_crear_usuario_volver`), siempre a tu nombre. Puede crear la PR, pero nunca hace merge.
+
+`ai/install.sh` instala en Claude Code lo que necesita: el plugin [agent-skills](https://github.com/addyosmani/agent-skills) y el MCP de Chrome DevTools. También desactiva la firma de la IA en commits y PRs, para todo Claude Code.
+
+A mano, una sola vez:
+
+1. **GitHub**: `gh auth login`, para poder crear PRs.
+2. **1Password**: en los ajustes del agente SSH, *SSH key approval frequency*, elige *Once for each app* y *8 hours*. Así no pide autorización en cada commit. Durante ese tiempo, cualquier proceso de la app autorizada puede usar la clave.
+3. **[Orca](https://github.com/stablyai/orca)** (opcional, para ver cada fase como una tarea): en *Settings → Orchestration*, instala la skill de orquestación. Sin Orca, las fases se hacen en una sola sesión.
 
 ## Perfiles de git
 
