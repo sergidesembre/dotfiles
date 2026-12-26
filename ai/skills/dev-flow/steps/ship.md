@@ -26,6 +26,7 @@ Skill: `agent-skills:documentation-and-adrs`, solo si hay documentación que act
 
 ## La PR
 
+- **Idioma**: título, descripción y cualquier comentario que escribas en la PR van en el `Idioma de la PR` de `01-context.md`, aunque con el usuario hables en otro. Traduce también los títulos de la descripción de abajo; los de la plantilla del proyecto se dejan como están.
 - **Título**: con el formato de la skill `commit`, por ejemplo `feat(auth): login con Google`.
 - **Descripción**: la plantilla del proyecto, si existe. Si no:
 

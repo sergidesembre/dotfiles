@@ -8,6 +8,7 @@ Entender la tarea y el proyecto. **Sin proponer soluciones ni modificar código.
 2. **Abre los enlaces**: los que dé el usuario y los que aparezcan dentro de ellos si afectan a la tarea. Un solo nivel.
    - GitHub con `gh`; Linear, Notion, Figma y similares con su conector; el resto, por web.
    - Si no puedes abrir uno, dilo y pide el contenido. No supongas lo que pone.
+   - Anota el idioma de las fuentes: `ship` lo usa para escribir en la PR. Si hay varios, el de la fuente principal (la issue o el documento que define la tarea). Si no hay enlaces, el de la petición.
 3. **Lee las reglas del proyecto**: `CLAUDE.md`, `AGENTS.md`, README y, si existen, `SPEC.md` y `CONSTRAINTS.md`.
 4. **Localiza el código afectado**: cómo funciona hoy, qué depende de él y si ya existe algo parecido que reutilizar.
 5. **Mira el historial**: commits recientes de esa zona y cambios sin guardar.
@@ -33,6 +34,7 @@ Estado: terminado
 ## Reglas y comandos  (test, lint, compilación, arranque)
 ## Punto de partida   (qué pasa, qué falla ya, o si no hay tests)
 ## Fuentes            (cada enlace: qué aporta y si se pudo leer)
+## Idioma de la PR     (el de las fuentes)
 ## Riesgos
 ## Preguntas para spec
 ## Tamaño             (y por qué)
