@@ -5,7 +5,7 @@ Solo para el coordinador.
 ## Preparación
 
 1. Usa la skill `orchestration` de Orca. Carga su guía actualizada como ella indica (`orca skills get orchestration`) y toma de ahí los comandos exactos: cambian entre versiones. Lo de abajo dice qué hacer, no con qué opciones.
-2. Si la skill no está o la orquestación no responde, dilo y pregunta si sigue en una sola sesión. Es experimental y se activa en *Settings → Experimental*.
+2. Si la skill no está o la orquestación no responde, dilo y pregunta si sigue en una sola sesión. La skill se instala en *Settings → Orchestration*.
 3. Crea **un Run por tarea**, con la petición del usuario como objetivo.
 
 ## Lanzar un paso

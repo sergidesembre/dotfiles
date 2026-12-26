@@ -175,7 +175,7 @@ A mano, una sola vez:
 
 1. **GitHub**: `gh auth login`, para poder crear PRs.
 2. **1Password**: en los ajustes del agente SSH, *SSH key approval frequency*, elige *Once for each app* y *8 hours*. Así no pide autorización en cada commit. Durante ese tiempo, cualquier proceso de la app autorizada puede usar la clave.
-3. **[Orca](https://github.com/stablyai/orca)** (opcional, para ver cada fase como una tarea): activa la orquestación en *Settings → Experimental* e instala su skill `orchestration`. Sin Orca, las fases se hacen en una sola sesión.
+3. **[Orca](https://github.com/stablyai/orca)** (opcional, para ver cada fase como una tarea): en *Settings → Orchestration*, instala la skill de orquestación. Sin Orca, las fases se hacen en una sola sesión.
 
 ## Perfiles de git
 
