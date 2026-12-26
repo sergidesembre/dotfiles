@@ -1,6 +1,6 @@
 # dotfiles
 
-Configuración para dejar un Mac (chip Apple) listo desde cero: herramientas, aplicaciones, zsh, git y SSH.
+Configuración para dejar un Mac (chip Apple) listo desde cero: herramientas, aplicaciones, zsh, git, SSH y asistentes de IA.
 
 ## Instalación en un Mac nuevo
 
@@ -126,6 +126,8 @@ Las instrucciones y skills se escriben una sola vez y se enlazan en la ruta de c
 | Claude Code | `~/.claude/CLAUDE.md` | `~/.claude/skills/` |
 | Codex | `~/.codex/AGENTS.md` | `~/.agents/skills/` |
 | Gemini CLI | `~/.gemini/GEMINI.md` | `~/.agents/skills/` |
+
+El `Brewfile` solo instala Claude Code. Los enlaces de Codex y Gemini CLI se crean igualmente, listos por si los instalas.
 
 Para añadir una skill, crea `ai/skills/<nombre>/SKILL.md`:
 
