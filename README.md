@@ -1,6 +1,6 @@
 # dotfiles
 
-Configuración para dejar un Mac (chip Apple) listo desde cero: herramientas, aplicaciones, zsh, git y SSH.
+Configuración para dejar un Mac (chip Apple) listo desde cero: herramientas, aplicaciones, zsh, git, SSH y asistentes de IA.
 
 ## Instalación en un Mac nuevo
 
@@ -41,6 +41,7 @@ Configuración para dejar un Mac (chip Apple) listo desde cero: herramientas, ap
 | 10 | Enlaza `~/.ssh/config` (usa el agente SSH de 1Password) |
 | 11 | Aplica los ajustes de macOS de `macos/defaults.sh` |
 | 12 | Aplica los hosts personales y del trabajo en `/etc/hosts` |
+| 13 | Enlaza las instrucciones y skills de los asistentes de IA |
 
 ## Pasos manuales después de instalar
 
@@ -86,6 +87,10 @@ dotfiles/
 ├── hosts/
 │   ├── personal        dominios personales para /etc/hosts
 │   └── apply.sh        aplica los hosts en /etc/hosts
+├── ai/
+│   ├── instructions.md instrucciones por defecto para todos los asistentes
+│   ├── skills/         una carpeta por skill, con su SKILL.md
+│   └── install.sh      crea los enlaces simbólicos
 └── work/               solo local, ignorado por git
 ```
 
@@ -111,6 +116,37 @@ hostsup
 ```
 
 El script escribe un bloque entre `# >>> dotfiles >>>` y `# <<< dotfiles <<<` en `/etc/hosts`, sin tocar el resto del archivo. Pide la contraseña de macOS, guarda una copia en `/etc/hosts.bak` y limpia la caché DNS.
+
+## Asistentes de IA (`ai/`)
+
+Las instrucciones y skills se escriben una sola vez y se enlazan en la ruta de cada asistente:
+
+| Asistente | Instrucciones (`ai/instructions.md`) | Skills (`ai/skills/*`) |
+|---|---|---|
+| Claude Code | `~/.claude/CLAUDE.md` | `~/.claude/skills/` |
+| Codex | `~/.codex/AGENTS.md` | `~/.agents/skills/` |
+| Gemini CLI | `~/.gemini/GEMINI.md` | `~/.agents/skills/` |
+
+El `Brewfile` solo instala Claude Code. Los enlaces de Codex y Gemini CLI se crean igualmente, listos por si los instalas.
+
+Para añadir una skill, crea `ai/skills/<nombre>/SKILL.md`:
+
+```markdown
+---
+name: nombre
+description: Qué hace y cuándo debe usarla el asistente.
+---
+
+Instrucciones de la skill.
+```
+
+Después de añadir, renombrar o borrar una skill, ejecuta:
+
+```bash
+aiup
+```
+
+Editar el contenido de algo ya enlazado no necesita `aiup`. Si en alguna ruta ya hay un archivo o carpeta real, el script avisa y no lo toca.
 
 ## Perfiles de git
 

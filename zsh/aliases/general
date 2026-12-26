@@ -24,6 +24,7 @@ alias remove='brew uninstall'
 alias brewup='brew update && brew upgrade && brew cleanup'   # actualizar todo lo de Homebrew
 alias reload='omz reload'                                    # recargar la configuración de zsh
 alias hostsup='$DOTFILES/hosts/apply.sh'                     # aplicar hosts personales y del trabajo en /etc/hosts
+alias aiup='$DOTFILES/ai/install.sh'                         # enlazar instrucciones y skills de los asistentes de IA
 alias m='make'
 alias c='clear'
 alias h='history'

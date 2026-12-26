@@ -71,4 +71,7 @@ bash "$DOTFILES/macos/defaults.sh"
 # 12. Hosts personales y del trabajo en /etc/hosts
 bash "$DOTFILES/hosts/apply.sh"
 
+# 13. Instrucciones y skills de los asistentes de IA
+bash "$DOTFILES/ai/install.sh"
+
 echo "✅ Listo. Abre una terminal nueva."
